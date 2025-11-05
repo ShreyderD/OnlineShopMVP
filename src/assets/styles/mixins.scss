@@ -1,0 +1,30 @@
+@use "./variables" as *;
+@use "sass:map"; // Add this line to use the map module
+
+// SCALING
+@mixin respond-to($property, $values) {
+  @each $breakpoint, $value in $values {
+    // Check if the breakpoint exists in our map
+    @if map-has-key($breakpoints, $breakpoint) {
+      // Retrieve the breakpoint value
+      $breakpoint-value: map-get($breakpoints, $breakpoint);
+
+      // Apply the media query based on the breakpoint
+      @media (min-width: #{$breakpoint-value}#{$sizing}) {
+        #{$property}: $value;
+      }
+    }
+    @else {
+      @warn "No breakpoint defined for `#{$breakpoint}` in the `$breakpoints` map.";
+    }
+  }
+}
+
+@mixin glasMorphismBorders {
+  border-top: 2px solid rgba(white, 0.2);
+  border-right: 2px solid rgba(white, 0.2);
+  border-bottom: 1px solid rgba(white, 0.25);
+  border-left: 1px solid rgba(white, 0.25);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}

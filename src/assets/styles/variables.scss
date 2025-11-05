@@ -1,0 +1,43 @@
+$sizing: "px";
+
+// RESPONSIVENESS
+$breakpoints: (
+  "xxs": 0,
+  "xs": 320,
+  "s": 480,
+  "m": 560,
+  "l": 760,
+  "xl": 990,
+  "xxl": 1200,
+  "xxxl": 1500
+);
+
+$gap: 20px;
+
+// COLORS
+$main-color: #e30613;
+$zink: #f0f0f0;
+$accent-color: rgb(30, 47, 59); // #be36b5; // #be36b5
+$warning-color: #ff0000;
+
+// ADDITIONAL
+$border-radius: 8px;
+$border-radius-card: 12px;
+$box-shadow: 0px 4px 12px 0px rgba(0, 0, 0, 0.25);
+$box-shadow-light: 0px 4px 14px 2px rgba(0, 0, 0, 0.05);
+$box-shadow-dark: 0px 4px 12px 0px rgba(0, 0, 0, 0.3);
+$desktop-left-menu: 80px;
+$desktop-left-menu-full-size: 360px;
+$min-button-size: 44px;
+$guide-line-border: 1px solid red;
+
+$transition: all 0.35s ease-out;
+$transition-fast: all 0.25s ease-out;
+
+
+// TEXT:
+$text-color: #0e0e0eff;
+$text-color-white: #ffffff;
+$text-size: 14px;
+$text-size-info: 10px;
+$input-padding: 10px;
