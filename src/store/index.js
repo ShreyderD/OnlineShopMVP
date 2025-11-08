@@ -15,7 +15,7 @@ const discountRules = {
   vatPercent: 0.20 // 20% VAT
 }
 
-export default createStore({
+const store = createStore({
   state: {
     user: {
       name: "John Doe",
@@ -55,16 +55,26 @@ export default createStore({
     },
 
     SET_QUANTITY(state, { productName, quantity }) {
+      const product = state.products.find(p => p.name === productName)
+
+      // ✅ If product doesn't exist in product list — stop gracefully
+      if (!product) {
+        console.warn(`[SET_QUANTITY] Product "${productName}" not found in product list.`)
+        return
+      }
+
+      // ✅ If quantity <= 0 remove item from cart
       if (quantity <= 0) {
         delete state.user.cart[productName]
       } else {
-        if (!state.user.cart[productName]) {
-          const product = state.products.find(p => p.name === productName)
-          state.user.cart[productName] = { quantity, price: product.price }
-        } else {
-          state.user.cart[productName].quantity = quantity
+        // ✅ Create or update cart entry
+        state.user.cart[productName] = {
+          quantity,
+          price: product.price
         }
       }
+
+      // ✅ Always recalculate pricing
       this.commit('RECALCULATE_PRICE')
     },
 
@@ -128,3 +138,5 @@ export default createStore({
     getPriceSummary: (state) => state.priceSummary
   }
 })
+
+export default store

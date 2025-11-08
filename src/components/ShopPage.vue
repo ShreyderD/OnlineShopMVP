@@ -51,7 +51,7 @@ header {
   height: 100dvh;
   @include respond-to(grid-template-columns, (
     xxs: 12fr,
-    xl:  7fr 5fr
+    xl:  7fr 6fr
   ));
 }
 </style>

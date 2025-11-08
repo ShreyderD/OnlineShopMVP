@@ -11,6 +11,9 @@
     "build": "vite build",
     "preview": "vite preview",
     "test:unit": "vitest",
+    "test": "vitest --run",
+    "test:ui": "vitest --ui",
+    "test:watch": "vitest",
     "format": "prettier --write src/"
   },
   "dependencies": {
